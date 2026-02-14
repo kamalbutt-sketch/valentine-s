@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Be My Valentine ❤️</title>
+
+<style>
+body{
+  text-align:center;
+  font-family:Arial;
+  background:#ffdde6;
+  overflow:hidden;
+}
+
+h1{
+  margin-top:120px;
+}
+
+button{
+  padding:15px 25px;
+  font-size:18px;
+  margin:10px;
+  border:none;
+  border-radius:12px;
+  cursor:pointer;
+}
+
+#yes{
+  background:#ff4d88;
+  color:white;
+}
+
+#no{
+  background:black;
+  color:white;
+  position:absolute;
+}
+
+.heart{
+  position:fixed;
+  top:-10px;
+  font-size:20px;
+  animation:fall 5s linear infinite;
+}
+
+@keyframes fall{
+  to{
+    transform:translateY(110vh);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<h1 id="question">Will you be my Valentine? ❤️</h1>
+
+<button id="yes" onclick="yesClick()">Yes 💖</button>
+<button id="no" onclick="noClick()">No 😭</button>
+
+<script>
+
+let messages=[
+"Are you sure? 😢",
+"Think again 💔",
+"Please? 🥺",
+"Last chance 😭",
+"You’re breaking my heart 💔"
+];
+
+let count=0;
+
+function noClick(){
+  document.getElementById("question").innerText =
+  messages[count % messages.length];
+
+  count++;
+
+  let btn=document.getElementById("no");
+  btn.style.top=Math.random()*400+"px";
+  btn.style.left=Math.random()*400+"px";
+}
+
+function yesClick(){
+  document.body.innerHTML=
+  "<h1>YAYYY 💕 I knew you'd say YES 😍</h1>";
+}
+
+function createHeart(){
+  let heart=document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML="❤️";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.animationDuration=(Math.random()*3+2)+"s";
+  document.body.appendChild(heart);
+
+  setTimeout(()=>{heart.remove();},5000);
+}
+
+setInterval(createHeart,300);
+
+</script>
+
+</body>
+</html>
